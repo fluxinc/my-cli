@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Windows now reuses approved service credentials with the same in-memory expiry, lock and bypass settings as macOS. Trusted local Go integrations can use the same broker.
+
 ## 0.54.0 - 2026-11-25
 
 ### Added

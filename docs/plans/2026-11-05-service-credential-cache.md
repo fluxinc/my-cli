@@ -54,10 +54,7 @@ every command. Direct mode is unchanged for `env://`, service accounts, Connect,
 
 ## Limits
 
-Windows runs in direct mode with a notice: per-user IPC there needs ACL work,
-either AF_UNIX with verified permissions or a named pipe with an explicit
-current-user ACL and remote clients rejected. This does not fix the prompts on
-Windows.
+Windows support uses a local named pipe with a current-user DACL, explicit owner verification and remote clients rejected. The broker lifetime and cache policy are shared across platforms.
 
 ## Verification
 

@@ -9,7 +9,7 @@ import (
 	"os"
 	"os/exec"
 	"os/signal"
-	"path/filepath"
+
 	"strings"
 	"syscall"
 	"time"
@@ -59,24 +59,7 @@ func spawnCredentialBroker(home string) error {
 	if err != nil {
 		return err
 	}
-	args := []string{"services", "auth", credBrokerOperation}
-	if home != "" {
-		// The broker runs from another directory, so a relative home would
-		// name a different registry and socket.
-		if home, err = filepath.Abs(home); err != nil {
-			return err
-		}
-		args = append(args, "--home", home)
-	}
-	cmd := exec.Command(executable, args...)
-	// A bare environment: the broker needs no 1Password session or tokens.
-	cmd.Env = []string{"HOME=" + os.Getenv("HOME"), "MYCLI_NO_UPDATE_CHECK=1", "MYCLI_DISABLE_SELF_SKILL_SYNC=1"}
-	cmd.Dir = string(filepath.Separator)
-	credcache.Detach(cmd)
-	if err = cmd.Start(); err != nil {
-		return err
-	}
-	return cmd.Process.Release()
+	return credcache.Spawn(executable, home)
 }
 
 func newCredentialClient(home string) *credcache.Client {

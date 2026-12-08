@@ -13,6 +13,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"time"
 
@@ -165,7 +166,7 @@ func runtimeDir(home string) (string, error) {
 		return "", err
 	}
 	preferred := filepath.Join(dir, "credcache")
-	if len(filepath.Join(preferred, socketName)) < maxUnixSocket {
+	if runtime.GOOS == "windows" || len(filepath.Join(preferred, socketName)) < maxUnixSocket {
 		return preferred, nil
 	}
 	sum := sha256.Sum256([]byte(dir))

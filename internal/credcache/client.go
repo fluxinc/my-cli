@@ -112,17 +112,9 @@ func (c *Client) dial() (*connection, error) {
 	if err != nil {
 		return nil, err
 	}
-	if err = verifyPrivateDir(filepath.Dir(path)); err != nil {
-		return nil, err
-	}
-	conn, err := net.Dial("unix", path)
+	conn, err := dialBroker(path)
 	if err != nil {
 		return nil, err
-	}
-	// Check the listener too: a key must never be handed to an impostor.
-	if !peerIsCurrentUser(conn) {
-		conn.Close()
-		return nil, errors.New("the broker socket belongs to another user")
 	}
 	return &connection{conn: conn, reader: bufio.NewReader(conn)}, nil
 }
