@@ -90,6 +90,25 @@ dirty, diverged, repo, or remote-unknown checkouts — those get stderr-only
 `notice` lines naming the repository and the command to run. Stdout stays
 clean, so `cd "$(my root)"` is always safe.
 
+## Workspace behind warning
+
+After a successful command, `my` can print a single stderr warning that totals
+the commits by which the workspace's manifest and content mounts trail origin.
+The check only fetches and compares refs. It does not merge or fast-forward
+checkouts. Run `my sync` to catch up. Diverged checkouts are left to
+`my doctor`.
+
+Each repository has its own fetch interval (default `2h`). Between fetch
+attempts the check uses local tracking refs. Failed fetches are quiet until
+the interval expires. They do not fail the command.
+
+Set `MYCLI_WORKSPACE_CHECK_INTERVAL` to override the manifest's
+`sync.workspace_check_interval`. Both accept Go durations such as `90m`;
+`0` or `off` disables the warning and its fetches. An invalid environment
+value falls back to the manifest or default. Help, version, `my update`,
+`my sync`, contract hooks, and commands with `--json` skip the check.
+`--no-fetch` and `--no-refresh` leave the check local-only.
+
 ## my update
 
 ```sh

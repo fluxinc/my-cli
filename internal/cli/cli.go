@@ -30,6 +30,7 @@ func Run(args []string) int {
 		interactive:  isTerminal(os.Stdin) && isTerminal(os.Stdout),
 		memo:         newGovernedMemo(),
 		ttRoomEnsure: runTTRoomEnsure,
+		behindCheck:  checkWorkspaceBehind,
 	}
 	if err := a.run(args); err != nil {
 		if errors.Is(err, flag.ErrHelp) {
@@ -76,6 +77,8 @@ type app struct {
 	// (the test default) means Talking Stick is not in use.
 	ttRoomEnsure       ttRoomEnsureFunc
 	sessionRoomTimeout time.Duration
+	// behindCheck is enabled by Run, not by the test app's zero value.
+	behindCheck func(app, []string)
 	// onHarnessStart, when set, is told the pid of a harness child this
 	// process started, before waiting for it.
 	onHarnessStart func(pid int)
@@ -154,13 +157,20 @@ func (e exitCodeError) Error() string {
 	return fmt.Sprintf("process exited with code %d", e.code)
 }
 
-func (a app) run(args []string) error {
+func (a app) run(args []string) (runErr error) {
 	if len(args) < 2 {
 		a.printUsage()
 		return nil
 	}
 
 	args = takeNoCacheFlag(args)
+	if a.behindCheck != nil {
+		defer func() {
+			if runErr == nil {
+				a.behindCheck(a, args)
+			}
+		}()
+	}
 	defer a.printContractFallback(args)
 	a.runStartupMaintenance(args)
 

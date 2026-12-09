@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Added
+
+- Warn on stderr when a My AI workspace is behind origin and suggest
+  `my sync`. The check limits fetches per repository (two hours by default),
+  never pulls, and skips JSON output. Set
+  `MYCLI_WORKSPACE_CHECK_INTERVAL` or the manifest's
+  `sync.workspace_check_interval` to change the interval, or use `0` or
+  `off` to disable the check.
+
 ## 0.54.0 - 2026-11-25
 
 ### Added

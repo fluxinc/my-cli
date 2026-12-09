@@ -185,6 +185,13 @@ for one command, `MYCLI_NO_AUTO_REFRESH=1` globally, or `MYCLI_REFRESH_TTL=30m`
 to tune the default six-hour window. `my ai` also ensures the bundled `my-cli`
 self-skill is installed for the selected filesystem harness before exec.
 
+A separate workspace warning can report behind counts for the manifest and
+content mounts on stderr and suggest `my sync`. It does not pull. Configure
+its default two-hour fetch interval with `MYCLI_WORKSPACE_CHECK_INTERVAL`
+or the manifest's `sync.workspace_check_interval`, or set either to `0` or
+`off` to disable it. JSON output skips the warning. With `--no-refresh` or
+`--no-fetch`, the warning uses existing local tracking refs only.
+
 Use `my setup --role <id>` when the manifest declares local operating roles.
 The selected role is stored in `.my-cli/state.json`; generated `AGENTS.md`
 includes that role's guidance fragments, and umbrella-root `.mcp.json` is
