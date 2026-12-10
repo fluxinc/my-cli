@@ -38,6 +38,8 @@ The command converges local state. Re-run it when the manifest changes.
 - Best-effort TTL-gated auto-refresh of clean manifest/content checkouts at
   startup (tunable via `--no-refresh`, `MYCLI_NO_AUTO_REFRESH`, `MYCLI_REFRESH_TTL`),
   with stderr freshness notices for anything it cannot converge.
+- A [workspace behind warning](./sync-and-doctor.md#workspace-behind-warning)
+  on eligible commands, with its own configurable fetch interval.
 
 ## What `my` Does Not Own
 

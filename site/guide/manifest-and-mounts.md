@@ -41,12 +41,13 @@ organization skill loadout into each launch root. Use `--no-derived` for a
 cache-only refresh when you know derived state is already current, or
 `--umbrella DIR` to target a specific umbrella.
 
-Manifests can also set the default sync publish policy:
+Manifests can also set the default sync publish policy and workspace behind check interval:
 
 ```json
 {
   "sync": {
-    "publish_policy": "auto"
+    "publish_policy": "auto",
+    "workspace_check_interval": "90m"
   }
 }
 ```
@@ -57,6 +58,10 @@ Allowed values are `auto`, `never`, and `pr`. The setting applies when
 `my sync --scope all|local|content|manifest|repos` limits a run to local-only
 changes, content mounts, manifest checkouts, or catalog repo clones
 (`repos`).
+
+The optional `sync.workspace_check_interval` defaults to `2h`. Users can
+override it with `MYCLI_WORKSPACE_CHECK_INTERVAL`. Use `0` or `off` to
+disable the [workspace behind warning](./sync-and-doctor.md#workspace-behind-warning).
 
 ## Organization contract
 

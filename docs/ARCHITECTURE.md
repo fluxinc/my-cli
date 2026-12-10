@@ -261,8 +261,15 @@ Startup commands (`my root`, `my ai`, and `my setup`) use the same
 best-effort refresh path. The guard is deliberately narrow: fast-forward only,
 clean manifest/content checkouts only, TTL-gated, and never catalog repos,
 dirty checkouts, diverged branches, or remote-unknown repos. Operators can use
-`--no-refresh`, `MYCLI_NO_AUTO_REFRESH=1`, or `MYCLI_REFRESH_TTL` when they need
-fully offline or deterministic reads.
+`--no-refresh`, `MYCLI_NO_AUTO_REFRESH=1`, or `MYCLI_REFRESH_TTL` to control
+auto-refresh.
+
+After eligible commands, a separate best-effort check can fetch and count
+behind commits without pulling. It stores per-repository attempt times in
+`.my-cli/workspace-check.json`. Its interval is
+`MYCLI_WORKSPACE_CHECK_INTERVAL`, then `sync.workspace_check_interval`,
+then `2h`. Use `0` or `off` to disable the check. `--no-refresh` and
+`--no-fetch` make it compare local tracking refs only.
 
 The same startup commands also perform a user-level, TTL-gated release check
 using `~/.local/share/my-cli/update-check.json`. The notice is stderr-only so

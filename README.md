@@ -351,6 +351,11 @@ touching dirty, diverged, repo, or remote-unknown checkouts. Use
 `--no-refresh` for one command, `MYCLI_NO_AUTO_REFRESH=1` globally, or
 `MYCLI_REFRESH_TTL=30m` to tune the default six-hour refresh window.
 
+A separate stderr warning tells you when manifest or content checkouts are
+behind origin. It never pulls. Tune its default two-hour fetch interval with
+`MYCLI_WORKSPACE_CHECK_INTERVAL` or the manifest's
+`sync.workspace_check_interval`. Set either to `0` or `off` to disable it.
+
 Startup commands also print stderr `notice` lines for dirty, ahead, behind, or
 diverged checkouts, each with the remediation command, keeping stdout clean.
 They additionally check, at most once per day, whether a newer My AI

@@ -340,6 +340,12 @@ before exec. Repo launches use `--repo <id>` and are not included in sessions ye
 one command, `MYCLI_NO_AUTO_REFRESH=1` globally, or `MYCLI_REFRESH_TTL=30m` to
 tune the default six-hour window.
 
+Separately, eligible commands warn on stderr when the workspace is behind
+origin. The check does not pull. Set `MYCLI_WORKSPACE_CHECK_INTERVAL` or the
+manifest's `sync.workspace_check_interval` to tune the two-hour fetch
+interval. Use `0` or `off` to disable it. See the
+[workspace behind warning](./sync-and-doctor.md#workspace-behind-warning).
+
 Use `my attempts list` to inspect local launch records. `--running` filters
 for live launchers, `--unclosed` for stopped launchers without a recorded exit,
 and `--local-changes` for observations of uncommitted or unpublished changes.
