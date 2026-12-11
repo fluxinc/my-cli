@@ -248,8 +248,9 @@ type AgentGuidance struct {
 
 // SyncPolicy controls workspace-wide sync behavior.
 type SyncPolicy struct {
-	PublishPolicy        string `json:"publish_policy,omitempty"`
-	PullRequestAutoMerge bool   `json:"pull_request_auto_merge,omitempty"`
+	PublishPolicy          string `json:"publish_policy,omitempty"`
+	WorkspaceCheckInterval string `json:"workspace_check_interval,omitempty"`
+	PullRequestAutoMerge   bool   `json:"pull_request_auto_merge,omitempty"`
 }
 
 // Mount describes one content source that can be cloned into an umbrella.
@@ -1487,12 +1488,24 @@ func pathIncludes(parent, child string) bool {
 }
 
 func validateSyncPolicy(policy SyncPolicy, result *ValidationResult) {
-	if policy.PublishPolicy == "" {
-		return
-	}
-	if !validPublishPolicy(policy.PublishPolicy) {
+	if policy.PublishPolicy != "" && !validPublishPolicy(policy.PublishPolicy) {
 		result.Errors = append(result.Errors, fmt.Sprintf("sync.publish_policy %q is unsupported", policy.PublishPolicy))
 	}
+	if policy.WorkspaceCheckInterval != "" {
+		if _, ok := ParseWorkspaceCheckInterval(policy.WorkspaceCheckInterval); !ok {
+			result.Errors = append(result.Errors, fmt.Sprintf("sync.workspace_check_interval %q must be a non-negative Go duration, 0, or off", policy.WorkspaceCheckInterval))
+		}
+	}
+}
+
+// ParseWorkspaceCheckInterval parses a configured fetch interval. Zero disables the check.
+func ParseWorkspaceCheckInterval(value string) (time.Duration, bool) {
+	value = strings.TrimSpace(value)
+	if value == "off" || value == "0" {
+		return 0, true
+	}
+	interval, err := time.ParseDuration(value)
+	return interval, err == nil && interval >= 0
 }
 
 func validPublishPolicy(value string) bool {

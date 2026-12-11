@@ -2,7 +2,15 @@
 
 ## Unreleased
 
+### Added
+
 - Windows now reuses approved service credentials with the same in-memory expiry, lock and bypass settings as macOS. Trusted local Go integrations can use the same broker.
+- Warn on stderr when a My AI workspace is behind origin and suggest
+  `my sync`. The check limits fetches per repository (two hours by default),
+  never pulls, and skips JSON output. Set
+  `MYCLI_WORKSPACE_CHECK_INTERVAL` or the manifest's
+  `sync.workspace_check_interval` to change the interval, or use `0` or
+  `off` to disable the check.
 
 ## 0.54.0 - 2026-11-25
 
