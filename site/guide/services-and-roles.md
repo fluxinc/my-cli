@@ -204,7 +204,7 @@ refused or failed prompt, `my` waits 30 seconds before asking again;
 the command stops with an error rather than asking every time; use `--no-cache`
 to carry on.
 
-Windows does not cache yet. `my` says so and asks 1Password on each command.
+On Windows, the broker uses a local named pipe restricted to the current Windows user. Expiry, lock, bypass and account selection work the same way as on macOS.
 
 Only the `op://` or `env://` reference, service binding and verified expiry are saved locally,
 under `~/.config/my-cli/service-auth.json` with mode 0600. The secret stays in
